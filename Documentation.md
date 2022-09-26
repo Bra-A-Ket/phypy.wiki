@@ -289,3 +289,91 @@ quantum_field_theory.RealScalarField4D(Field, name, m=sy.symbols("m", real=True)
 ### parameter
 
 `name : string`
+
+name of the field
+
+`m : sympy symbol`
+
+symbol for the mass term. Can also be set to zero.
+
+`metric : spacetime metric from general_relativity.Metric()`
+
+specified metric of spacetime
+
+### self parameter
+
+`self.m : sympy symbol`
+
+mass
+
+`self.fieldtype : string`
+
+field type
+
+`self.metric : Metric`
+
+spacetime metric. default: MinkowskiMetric
+
+`self.name : string`
+
+name of the field
+
+### methods
+
+```python
+self.gr_dalembert_operator(retG=True, simplify=True, latex=False)
+```
+Calculates the d'Alembert operator acting on the field, Nabla_mu*Nabla^mu*field, for a given metric.
+
+***parameter***
+
+`retG : bool`
+
+if True the result is returned
+
+`simplify : bool`
+
+if True the sympy.simplify method is used
+
+`latex : bool`
+
+if True the result will be printed in latex format
+
+***return***
+
+if `retG=True` the d'alembert operator acting on the field is returned
+
+***new self parameter***
+
+`self.dalembert`
+
+d'alembert
+
+```python
+self.klein_gordon(retK=True, simplify=True, latex=False)
+```
+Calculates the minimal coupled Klein-Gordon equation for a given metric. The result should be read as: 0 = console-print
+
+***parameter***
+
+`retK : bool`
+
+if True the result is returned
+
+`simplify : bool`
+
+if True the sympy.simplify method is used
+
+`latex : bool`
+
+if True the result will be printed in latex format
+
+***return***
+
+if `retK=True` the d'alembert operator acting on the field is returned
+
+***new self parameter***
+
+`self.kleingordon`
+
+Klein-Gordon equation
