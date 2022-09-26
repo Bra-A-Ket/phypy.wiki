@@ -4,7 +4,7 @@
 general_relativity.Metric(matrix, t, x, y=None, z=None)
 ```
 
-**variables**
+### variables
 
 `matrix : numpy array (n x n)`
 
@@ -14,10 +14,7 @@ array containing the elements of the covariant metric tensor
 
 spacetime coordinates
 
-***
-
-**self variables**
-
+### self variables
 `self.dim`
 
 dimension of spacetime
