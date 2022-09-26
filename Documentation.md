@@ -4,7 +4,7 @@
 general_relativity.Metric(matrix, t, x, y=None, z=None)
 ```
 
-### variables
+### parameter
 
 `matrix : numpy array (n x n)`
 
@@ -14,7 +14,7 @@ array containing the elements of the covariant metric tensor
 
 spacetime coordinates
 
-### self variables
+### self parameter
 `self.dim`
 
 dimension of spacetime
@@ -105,7 +105,7 @@ if True the sympy.simplify method is used
 if `retC=True` a list containing all Christoffel symbols will be returned such that `all_symbols[k][i, j]` equals Gamma^k_{ij}
 
 
-***new self variables***
+***new self parameter***
 
 `self.c0, self.c1, self.c2, self.c3 : sympy matrix`
 
@@ -135,7 +135,7 @@ if True the sympy.simplify method is used
 `riccitensor : sympy matric`
 if `retR=True` the Ricci tensor will be returned
 
-***new self variables***
+***new self parameter***
 
 `self.riccitensor`
 
@@ -162,7 +162,7 @@ if True the sympy.simplify method is used
 
 if `retR=True` the Ricci scalar is returned
 
-***new self variables***
+***new self parameter***
 
 `self.ricciscalar`
 
@@ -202,7 +202,7 @@ if True the function will return the covariant partial
 
 if `retC=true` the covariant partial is returned
 
-***new self variables***
+***new self parameter***
 
 `self.covariantpartial`
 
@@ -246,3 +246,46 @@ general_relativity.FRWMetric(Metric)
 Initializes the Friedmann-Robertson-Walker metric:
 
 ds^2 = dt^2 - a^2(t) * [ dr^2/(1-kr^2) + r^2 dtheta^2 + r^2 sin^2(theta) dphi^2 ]
+
+# Quantum Field Theory
+
+## Class: Field
+```python
+quantum_field_theory.Field(field, x, y=None, z=None, t=None)
+```
+Initializes a general field attaching coordinates to a sympy variable
+
+### parameter
+`field : sympy function`
+
+sympy function depending on spacetime coordinates
+
+`x, y, z, t : sympy symbols`
+
+spacetime coordinates
+
+### self parameter
+`self.field : sympy function`
+
+sympy function depending on spacetime coordinates
+
+`self.t, self.x, self.y, self.z : sympy symbols`
+
+spacetime coordinates
+
+`self.coords : list`
+
+list of all not-none spacetime coordinates
+
+`self.dim : int`
+
+dimension of spacetime
+
+## Class: RealScalarField4D
+```python
+quantum_field_theory.RealScalarField4D(Field, name, m=sy.symbols("m", real=True), metric=MinkowskiMetric())
+```
+
+### parameter
+
+`name : string`
