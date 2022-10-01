@@ -50,7 +50,7 @@ partial^3 = -1/(r^2a^2sin^2(theta)) partial_phi
 
 ## Example 5: Polarization modes of a gravitational wave
 ```python
-# parameter
+    # parameter
     Aplus = 0.5
     Across = 0
     omega = 1
